@@ -31,7 +31,7 @@ table{width:100%;border-collapse:collapse;min-width:760px;background:#fff}th,td{
 <form id="loginForm">
 <label for="email">Email address</label><input id="email" type="email" autocomplete="username" required>
 <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
-<p><button id="loginBtn" type="submit">Sign in</button></p><div id="loginStatus" class="notice" aria-live="polite"></div>
+<p><button id="loginBtn" type="submit">Sign in</button></p><p><a href="#" id="forgotPassword">Forgot password?</a></p><div id="loginStatus" class="notice" aria-live="polite"></div>
 </form>
 </section>
 <section id="dashboard" class="hidden">
@@ -92,6 +92,7 @@ $('loginForm').addEventListener('submit',async e=>{
  if(user?.app_metadata?.role!=='admin'){await db.auth.signOut();showStatus('loginStatus','This account is not authorized as a SAK admin.','error');return;}
  showDashboard();
 });
+$('forgotPassword').addEventListener('click',async e=>{e.preventDefault();const email=$('email').value.trim();if(!email){showStatus('loginStatus','Enter your admin email address first.','error');return;}showStatus('loginStatus','Sending password reset email…','muted');const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname.replace(/admin\\.html$/,'')+'reset-password.html'});if(error)showStatus('loginStatus',error.message,'error');else showStatus('loginStatus','Password reset email sent. Open the newest email and follow its link.','success');});
 $('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();enquiries=[];showLogin();});
 $('refreshBtn').addEventListener('click',loadEnquiries);
 $('searchInput').addEventListener('input',renderRows);
