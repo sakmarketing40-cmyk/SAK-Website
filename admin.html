@@ -92,7 +92,7 @@ $('loginForm').addEventListener('submit',async e=>{
  if(user?.app_metadata?.role!=='admin'){await db.auth.signOut();showStatus('loginStatus','This account is not authorized as a SAK admin.','error');return;}
  showDashboard();
 });
-$('forgotPassword').addEventListener('click',async e=>{e.preventDefault();const email=$('email').value.trim();if(!email){showStatus('loginStatus','Enter your admin email address first.','error');return;}showStatus('loginStatus','Sending password reset email…','muted');const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname.replace(/admin\\.html$/,'')+'reset-password.html'});if(error)showStatus('loginStatus',error.message,'error');else showStatus('loginStatus','Password reset email sent. Open the newest email and follow its link.','success');});
+$('forgotPassword').addEventListener('click',async e=>{e.preventDefault();const email=$('email').value.trim();if(!email){showStatus('loginStatus','Enter your admin email address first.','error');return;}showStatus('loginStatus','Sending password reset email…','muted');const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname.substring(0,location.pathname.lastIndexOf('/')+1)+'reset-password.html'});if(error)showStatus('loginStatus',error.message,'error');else showStatus('loginStatus','Password reset email sent. Open the newest email and follow its link.','success');});
 $('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();enquiries=[];showLogin();});
 $('refreshBtn').addEventListener('click',loadEnquiries);
 $('searchInput').addEventListener('input',renderRows);
