@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAK Admin Dashboard</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--red:#d92332;--dark:#171b22;--muted:#68717d;--line:#e7e9ed;--bg:#f4f6f9}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#20242b}
+header{background:var(--dark);color:#fff;padding:18px 0}.wrap{width:min(1120px,94%);margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-size:21px;font-weight:800;letter-spacing:1px}.brand span{color:#ff5965}.sub{color:#c7cbd2;font-size:13px;margin-top:3px}
+button{border:0;border-radius:6px;padding:11px 16px;background:var(--red);color:white;font-weight:700;cursor:pointer}button:disabled{opacity:.6;cursor:wait}
+main{padding:34px 0}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:25px;box-shadow:0 5px 22px #17202a08}
+.login{max-width:430px;margin:55px auto}.login h1{margin:0 0 8px}.muted{color:var(--muted)}label{display:block;font-size:13px;font-weight:700;margin:16px 0 7px}
+input{width:100%;padding:13px;border:1px solid #d9dde4;border-radius:6px;font:inherit}input:focus{outline:2px solid #f4a0a7;border-color:var(--red)}
+.notice{font-size:13px;margin-top:14px;min-height:18px}.error{color:#bd1e2d}.success{color:#167c43}
+.hidden{display:none!important}.heading{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}.heading h1{margin:0 0 5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px}.stat small{color:var(--muted);font-weight:700}.stat strong{display:block;font-size:27px;margin-top:6px}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:15px}.toolbar input{max-width:360px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;min-width:760px;background:#fff}th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}th{background:#f7f8fa;color:#505966;font-size:12px;text-transform:uppercase;letter-spacing:.4px}td.message{max-width:300px;white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{text-align:center;padding:35px;color:var(--muted)}.foot{font-size:12px;color:var(--muted);margin-top:15px}
+@media(max-width:650px){.stats{grid-template-columns:1fr}.panel{padding:18px}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div><div class="brand">SAK<span>.</span> ADMIN</div><div class="sub">Customer Enquiry Management</div></div><button id="logoutBtn" class="hidden">Sign out</button></div></header>
+<main class="wrap">
+<section id="loginPanel" class="panel login">
+<h1>Admin Login</h1><p class="muted">Sign in with your authorized SAK admin account.</p>
+<form id="loginForm">
+<label for="email">Email address</label><input id="email" type="email" autocomplete="username" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+<p><button id="loginBtn" type="submit">Sign in</button></p><div id="loginStatus" class="notice" aria-live="polite"></div>
+</form>
+</section>
+<section id="dashboard" class="hidden">
+<div class="heading"><div><h1>Enquiries</h1><div class="muted">View customer requests received from the SAK website.</div></div><button id="refreshBtn">Refresh data</button></div>
+<div class="stats">
+<div class="stat"><small>TOTAL ENQUIRIES</small><strong id="totalCount">0</strong></div>
+<div class="stat"><small>TODAY'S ENQUIRIES</small><strong id="todayCount">0</strong></div>
+<div class="stat"><small>LATEST ENQUIRY</small><strong id="latestDate" style="font-size:17px">—</strong></div>
+</div>
+<div class="panel">
+<div class="toolbar"><input id="searchInput" type="search" placeholder="Search name, phone, email or message"><button id="csvBtn">Export CSV</button></div>
+<div id="dataStatus" class="notice muted" aria-live="polite"></div>
+<div class="table-wrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Phone</th><th>Email</th><th>Project / Message</th></tr></thead><tbody id="rows"></tbody></table><div id="emptyState" class="empty hidden">No enquiries found.</div></div>
+<div class="foot">Only an authenticated account with the SAK admin role can read enquiry records.</div>
+</div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.1"></script>
+<script>
+const SUPABASE_URL = "https://ipcpqezfbbfrfofzcozg.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1wq4zgLvoUZ5leVKOuzeDA_wnUJWHBQ";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let enquiries = [];
+const $ = id => document.getElementById(id);
+function showStatus(id, message, kind){$(id).textContent=message;$(id).className='notice '+(kind||'');}
+function showDashboard(){ $('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');loadEnquiries(); }
+function showLogin(){ $('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden');$('logoutBtn').classList.add('hidden'); }
+async function loadEnquiries(){
+ $('refreshBtn').disabled=true;showStatus('dataStatus','Loading enquiries…','muted');
+ const {data,error}=await db.from('enquiries').select('id,created_at,customer_name,phone,email,message').order('created_at',{ascending:false});
+ $('refreshBtn').disabled=false;
+ if(error){showStatus('dataStatus','Could not load enquiries: '+error.message,'error');return;}
+ enquiries=data||[];
+ const today=new Date().toLocaleDateString('en-CA');
+ $('totalCount').textContent=enquiries.length;
+ $('todayCount').textContent=enquiries.filter(x=>new Date(x.created_at).toLocaleDateString('en-CA')===today).length;
+ $('latestDate').textContent=enquiries.length?new Date(enquiries[0].created_at).toLocaleDateString():'—';
+ showStatus('dataStatus','Loaded '+enquiries.length+' enquiry record(s).','success');renderRows();
+}
+function renderRows(){
+ const q=$('searchInput').value.trim().toLowerCase();
+ const filtered=enquiries.filter(x=>[x.customer_name,x.phone,x.email,x.message].some(v=>(v||'').toLowerCase().includes(q)));
+ $('rows').innerHTML='';
+ $('emptyState').classList.toggle('hidden',filtered.length!==0);
+ filtered.forEach(x=>{
+  const tr=document.createElement('tr');
+  const vals=[new Date(x.created_at).toLocaleString(),x.customer_name||'—',x.phone||'—',x.email||'—',x.message||'—'];
+  vals.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===4)td.className='message';tr.appendChild(td);});
+  $('rows').appendChild(tr);
+ });
+}
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();$('loginBtn').disabled=true;showStatus('loginStatus','Signing in…','muted');
+ const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+ $('loginBtn').disabled=false;
+ if(error){showStatus('loginStatus',error.message,'error');return;}
+ const {data:{user}}=await db.auth.getUser();
+ if(user?.app_metadata?.role!=='admin'){await db.auth.signOut();showStatus('loginStatus','This account is not authorized as a SAK admin.','error');return;}
+ showDashboard();
+});
+$('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();enquiries=[];showLogin();});
+$('refreshBtn').addEventListener('click',loadEnquiries);
+$('searchInput').addEventListener('input',renderRows);
+$('csvBtn').addEventListener('click',()=>{
+ const header=['Date','Customer','Phone','Email','Message'];
+ const rows=enquiries.map(x=>[new Date(x.created_at).toISOString(),x.customer_name,x.phone,x.email,x.message]);
+ const csv=[header,...rows].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='sak-enquiries.csv';a.click();URL.revokeObjectURL(url);
+});
+db.auth.onAuthStateChange(async(_event,session)=>{
+ if(session){const {data:{user}}=await db.auth.getUser();if(user?.app_metadata?.role==='admin')showDashboard();else{await db.auth.signOut();showLogin();}}
+ else showLogin();
+});
+</script>
+</body>
+</html>
