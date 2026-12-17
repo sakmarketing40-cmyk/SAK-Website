@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAK Builders & Developers | Best Construction Company in Hyderabad</title>
+
+<meta name="description" content="SAK Builders & Developers offers house construction, commercial buildings, architectural design, 3D elevation and renovation services in Hyderabad.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;color:#20242b;background:#fff;line-height:1.6}
+:root{--red:#d92332;--dark:#171b22;--grey:#68717d}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,92%);margin:auto}
+
+header{background:#151920;color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 3px 15px #0002}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--red)}
+.navlinks{display:flex;gap:25px;align-items:center}
+.navlinks a{font-size:14px;font-weight:bold;color:#eee}
+.navlinks a:hover{color:#ff5663}
+.navbtn{background:var(--red);padding:11px 18px;border-radius:5px}
+.menu{display:none;background:none;color:white;border:0;font-size:28px}
+
+.hero{
+ min-height:650px;
+ display:flex;
+ align-items:center;
+ color:white;
+ overflow:hidden;
+ background:linear-gradient(90deg,#111820ed 0%,#111820b8 55%,#11182045 100%),url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1900&q=85') center/cover;
+ animation:heroZoom 12s ease-in-out infinite alternate;
+}
+@keyframes heroZoom{
+ from{background-size:100%}
+ to{background-size:110%}
+}
+.hero-content{max-width:700px;padding:100px 0;animation:heroEnter 1.2s ease both}
+@keyframes heroEnter{
+ from{opacity:0;transform:translateY(45px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.tag{display:inline-block;color:#fff;background:#d92332;padding:7px 14px;border-radius:3px;font-size:12px;font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.08;margin:22px 0}
+.hero h1 span{color:#ff5965}
+.hero p{font-size:18px;color:#e0e4e9;max-width:580px;margin-bottom:30px}
+
+.btn{display:inline-block;background:var(--red);color:#fff;padding:14px 23px;border-radius:4px;font-weight:bold;margin:5px 8px 5px 0;transition:.2s}
+.btn:hover{background:#ad1421;transform:translateY(-3px)}
+.btn-outline{background:transparent;border:1px solid #fff}
+.btn-outline:hover{background:#fff;color:#151920}
+
+.stats{background:#d92332;color:white;padding:25px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:20px}
+.stat strong{display:block;font-size:25px}
+.stat span{font-size:13px}
+
+section{padding:85px 0}
+.section-title{text-align:center;margin-bottom:45px}
+.section-title small{color:var(--red);font-weight:bold;letter-spacing:2px}
+.section-title h2{font-size:36px;color:var(--dark);margin-top:8px}
+.section-title p{color:var(--grey);max-width:600px;margin:8px auto}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.about-img{height:430px;border-radius:8px;background:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85') center/cover}
+.about-text h2{font-size:36px;line-height:1.2;margin:12px 0 20px}
+.about-text p{color:var(--grey);margin-bottom:16px}
+.check{margin:12px 0;font-weight:bold}
+.check span{color:var(--red);margin-right:10px}
+
+.services{background:#f5f6f8}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;padding:30px 25px;border-radius:7px;border-bottom:3px solid transparent;box-shadow:0 5px 25px #00000009;transition:.35s}
+.card:hover{transform:translateY(-9px);border-color:var(--red);box-shadow:0 12px 30px #0002}
+.card-icon{font-size:35px;margin-bottom:15px}
+.card h3{font-size:20px;margin-bottom:10px}
+.card p{font-size:14px;color:var(--grey)}
+
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.project{height:300px;border-radius:7px;overflow:hidden;position:relative;background-size:cover;background-position:center;transition:.4s}
+.project:hover{background-size:110%}
+.project:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#111c)}
+.project-info{position:absolute;z-index:1;bottom:22px;left:22px;color:white}
+.project-info span{color:#ff6873;font-size:12px;font-weight:bold}
+.project-info h3{font-size:21px}
+
+.why{background:#171b22;color:white}
+.why .section-title h2{color:white}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.why-item{border:1px solid #ffffff24;padding:25px;border-radius:6px;transition:.3s}
+.why-item:hover{background:#ffffff10;transform:translateY(-6px)}
+.why-item b{font-size:19px;display:block;margin-bottom:8px}
+.why-item p{font-size:14px;color:#c4c9d0}
+
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{border-left:3px solid var(--red);padding:15px 20px;background:#f7f7f8;transition:.3s}
+.step:hover{transform:translateY(-6px);box-shadow:0 8px 20px #0001}
+.step strong{font-size:28px;color:var(--red)}
+.step h3{margin:8px 0}
+.step p{font-size:14px;color:var(--grey)}
+
+.cta{background:linear-gradient(100deg,#b91627,#ed3544);color:white;text-align:center;padding:65px 20px}
+.cta h2{font-size:34px;margin-bottom:10px}
+.cta p{margin-bottom:20px}
+.cta .btn{background:#fff;color:#b91627}
+
+.contact{background:#f5f6f8}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px}
+.contact-box{background:white;padding:30px;border-radius:7px}
+.contact-box h3{margin-bottom:20px;font-size:23px}
+.contact-line{margin:18px 0;color:var(--grey)}
+.contact-line b{display:block;color:#20242b}
+.contact-box input,.contact-box textarea{width:100%;padding:14px;border:1px solid #ddd;border-radius:4px;margin-bottom:13px;font:inherit}
+.contact-box textarea{height:120px;resize:vertical}
+.contact-box button{border:0;cursor:pointer;font-size:15px}
+.contact-box button:disabled{opacity:.65;cursor:not-allowed}
+.map-link{color:var(--red);font-weight:bold}
+
+footer{background:#11151b;color:#c4c9d0;padding:35px 0;text-align:center}
+footer .logo{color:white;margin-bottom:10px}
+footer p{font-size:13px;margin:5px}
+.whatsapp{position:fixed;right:22px;bottom:22px;background:#20bd65;color:white;padding:14px 19px;border-radius:40px;font-weight:bold;box-shadow:0 5px 20px #0003;z-index:20}
+.form-status{margin-top:12px;font-weight:bold;font-size:14px}
+
+/* Scroll reveal animation */
+.js-enabled .reveal{
+ opacity:0;
+ transform:translateY(35px);
+ transition:opacity .8s ease,transform .8s ease;
+}
+.js-enabled .reveal.visible{
+ opacity:1;
+ transform:translateY(0);
+}
+.js-enabled .reveal-left{
+ opacity:0;
+ transform:translateX(-40px);
+ transition:opacity .8s ease,transform .8s ease;
+}
+.js-enabled .reveal-left.visible{
+ opacity:1;
+ transform:translateX(0);
+}
+.js-enabled .reveal-right{
+ opacity:0;
+ transform:translateX(40px);
+ transition:opacity .8s ease,transform .8s ease;
+}
+.js-enabled .reveal-right.visible{
+ opacity:1;
+ transform:translateX(0);
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .js-enabled .reveal,.js-enabled .reveal-left,.js-enabled .reveal-right{opacity:1;transform:none}
+}
+
+@media(max-width:800px){
+ .navlinks{display:none;position:absolute;top:76px;left:0;width:100%;background:#151920;padding:20px;flex-direction:column;align-items:flex-start}
+ .navlinks.show{display:flex}
+ .menu{display:block}
+ .navbtn{display:none}
+ .hero{min-height:570px}
+ .about-grid,.contact-grid{grid-template-columns:1fr}
+ .cards,.projects-grid{grid-template-columns:repeat(2,1fr)}
+ .why-grid,.process-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+ section{padding:60px 0}
+ .cards,.projects-grid,.why-grid,.process-grid{grid-template-columns:1fr}
+ .stats-grid{grid-template-columns:1fr}
+ .about-img{height:280px}
+ .section-title h2{font-size:29px}
+ .hero-content{padding:75px 0}
+}
+</style>
+<link rel="canonical" href="https://sakmarketing40-cmyk.github.io/SAK-Website/">
+
+<meta property="og:title" content="SAK Builders & Developers | Hyderabad">
+<meta property="og:description" content="Quality house construction and commercial building services in Hyderabad.">
+<meta property="og:type" content="website">
+</head>
+
+<body>
+<header>
+ <div class="container nav">
+  <a href="#home" class="logo">SAK<span>.</span></a>
+  <button class="menu" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+  <nav class="navlinks" id="navlinks">
+   <a href="#home" onclick="closeMenu()">Home</a>
+   <a href="#about" onclick="closeMenu()">About</a>
+   <a href="#services" onclick="closeMenu()">Services</a>
+   <a href="#projects" onclick="closeMenu()">Projects</a>
+   <a href="#contact" onclick="closeMenu()">Contact</a>
+  </nav>
+  <a class="navbtn" href="#contact">GET A QUOTE</a>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container">
+  <div class="hero-content">
+   <span class="tag">BUILDING YOUR DREAMS</span>
+   <h1>Building Excellence.<br><span>Creating Tomorrow.</span></h1>
+   <p>SAK Builders & Developers brings quality, thoughtful planning and professional construction solutions to every project.</p>
+   <a href="#contact" class="btn">START YOUR PROJECT ↗</a>
+   <a href="#about" class="btn btn-outline">DISCOVER SAK</a>
+  </div>
+ </div>
+</section>
+
+<div class="stats">
+ <div class="container stats-grid">
+  <div class="stat"><strong>Quality</strong><span>Commitment in every detail</span></div>
+  <div class="stat"><strong>Trust</strong><span>Transparent communication</span></div>
+  <div class="stat"><strong>Vision</strong><span>Built for tomorrow</span></div>
+ </div>
+</div>
+
+<section id="about">
+ <div class="container about-grid">
+  <div class="about-img reveal-left"></div>
+  <div class="about-text reveal-right">
+   <small style="color:#d92332;font-weight:bold;letter-spacing:2px">ABOUT OUR COMPANY</small>
+   <h2>We Build Spaces That Inspire.</h2>
+   <p>At SAK Builders & Developers, we believe every great structure begins with a strong vision. Our focus is on quality workmanship, careful planning and dependable service.</p>
+   <p>From residential spaces to commercial projects, we aim to make every construction journey clear, professional and rewarding.</p>
+   <div class="check"><span>✓</span> Quality-focused approach</div>
+   <div class="check"><span>✓</span> Professional project planning</div>
+   <div class="check"><span>✓</span> Customer-first communication</div>
+   <a href="#contact" class="btn">TALK TO OUR TEAM</a>
+  </div>
+ </div>
+</section>
+
+<section class="services" id="services">
+ <div class="container">
+  <div class="section-title reveal">
+   <small>WHAT WE DO</small>
+   <h2>Our Services</h2>
+   <p>Construction solutions designed around your needs and vision.</p>
+  </div>
+  <div class="cards">
+   <div class="card reveal"><div class="card-icon">🏠</div><h3>Residential Construction</h3><p>Thoughtfully planned homes designed for comfort, function and lasting value.</p></div>
+   <div class="card reveal"><div class="card-icon">🏢</div><h3>Commercial Construction</h3><p>Professional spaces built to support businesses and growing ambitions.</p></div>
+   <div class="card reveal"><div class="card-icon">📐</div><h3>Planning & Design</h3><p>Practical planning and design coordination for your construction vision.</p></div>
+   <div class="card reveal"><div class="card-icon">🧱</div><h3>Building Development</h3><p>Development solutions with attention to quality and project requirements.</p></div>
+   <div class="card reveal"><div class="card-icon">🔨</div><h3>Renovation</h3><p>Upgrade and transform existing spaces with a fresh approach.</p></div>
+   <div class="card reveal"><div class="card-icon">🤝</div><h3>Project Consultation</h3><p>Discuss your requirements and get guidance for the next steps.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="projects">
+ <div class="container">
+  <div class="section-title reveal">
+   <small>OUR WORK</small>
+   <h2>Project Showcase</h2>
+   <p>Explore the types of spaces and developments we focus on.</p>
+  </div>
+  <div class="projects-grid">
+   <div class="project reveal" style="background-image:url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85')">
+    <div class="project-info"><span>RESIDENTIAL</span><h3>Modern Living Spaces</h3></div>
+   </div>
+   <div class="project reveal" style="background-image:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85')">
+    <div class="project-info"><span>COMMERCIAL</span><h3>Professional Workspaces</h3></div>
+   </div>
+   <div class="project reveal" style="background-image:url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=900&q=85')">
+    <div class="project-info"><span>ARCHITECTURE</span><h3>Contemporary Design</h3></div>
+   </div>
+  </div>
+  <p style="text-align:center;color:#68717d;font-size:12px;margin-top:18px">Illustrative images. Replace with actual SAK project photographs.</p>
+ </div>
+</section>
+
+<section class="why">
+ <div class="container">
+  <div class="section-title reveal">
+   <small>WHY CHOOSE SAK</small>
+   <h2>Built on Trust & Quality</h2>
+   <p style="color:#c4c9d0">A professional approach from the first conversation to project completion.</p>
+  </div>
+  <div class="why-grid">
+   <div class="why-item reveal"><b>01. Quality First</b><p>Attention to materials, workmanship and detail.</p></div>
+   <div class="why-item reveal"><b>02. Clear Planning</b><p>Organized planning around project requirements.</p></div>
+   <div class="why-item reveal"><b>03. Communication</b><p>Clear updates and customer-focused coordination.</p></div>
+   <div class="why-item reveal"><b>04. Professionalism</b><p>A responsible approach to every project.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="process">
+ <div class="container">
+  <div class="section-title reveal">
+   <small>HOW WE WORK</small>
+   <h2>Our Process</h2>
+   <p>A simple approach to taking your idea forward.</p>
+  </div>
+  <div class="process-grid">
+   <div class="step reveal"><strong>01</strong><h3>Discussion</h3><p>Understand your ideas, needs and goals.</p></div>
+   <div class="step reveal"><strong>02</strong><h3>Planning</h3><p>Discuss design, scope and project requirements.</p></div>
+   <div class="step reveal"><strong>03</strong><h3>Execution</h3><p>Coordinate the work with attention to quality.</p></div>
+   <div class="step reveal"><strong>04</strong><h3>Handover</h3><p>Review the completed work and next steps.</p></div>
+  </div>
+ </div>
+</section>
+
+<div class="cta reveal">
+ <h2>Have a Project in Mind?</h2>
+ <p>Let's discuss your construction requirements.</p>
+ <a href="#contact" class="btn">GET IN TOUCH ↗</a>
+</div>
+
+<section class="contact" id="contact">
+ <div class="container">
+  <div class="section-title reveal">
+   <small>CONTACT SAK</small>
+   <h2>Let's Build Something Great</h2>
+   <p>Share your requirements with our team.</p>
+  </div>
+  <div class="contact-grid">
+   <div class="contact-box reveal-left">
+    <h3>Contact Information</h3>
+    <div class="contact-line"><b>Company</b>SAK Builders & Developers</div>
+    <div class="contact-line"><b>Address</b>Rethi Bowli Ring Road, Mehdipatnam, Hyderabad, Telangana – 500028, India</div>
+    <div class="contact-line"><b>Location</b><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Rethi+Bowli+Ring+Road+Mehdipatnam+Hyderabad+Telangana+500028">View on Google Maps ↗</a></div>
+    <div class="contact-line"><b>Enquiries</b>Send your details using the form.</div>
+   </div>
+   <div class="contact-box reveal-right">
+    <h3>Send an Enquiry</h3>
+    <form id="enquiryForm">
+     <input id="name" type="text" placeholder="Your Name" required>
+     <input id="phone" type="tel" placeholder="Your Phone Number" required>
+     <input id="email" type="email" placeholder="Your Email Address">
+     <input id="service" type="text" placeholder="Service Required">
+     <textarea id="message" placeholder="Tell us about your project"></textarea>
+     <button class="btn" id="submitBtn" type="submit">SEND ENQUIRY ↗</button>
+     <p class="form-status" id="formStatus" aria-live="polite"></p>
+    </form>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <div class="logo">SAK<span>.</span></div>
+  <p>SAK Builders & Developers</p>
+  <p>Building Excellence. Creating Tomorrow.</p>
+  <p>© <span id="year"></span> SAK Builders & Developers. All Rights Reserved.</p>
+ </div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/917995040732" target="_blank" rel="noopener">WhatsApp Enquiry</a>
+
+<script>
+function toggleMenu(){
+ document.getElementById('navlinks').classList.toggle('show');
+}
+function closeMenu(){
+ document.getElementById('navlinks').classList.remove('show');
+}
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* Scroll animation */
+document.body.classList.add('js-enabled');
+
+const revealItems = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+
+if('IntersectionObserver' in window){
+ const observer = new IntersectionObserver((entries,obs)=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add('visible');
+    obs.unobserve(entry.target);
+   }
+  });
+ },{threshold:0.12});
+
+ revealItems.forEach(item=>observer.observe(item));
+}else{
+ revealItems.forEach(item=>item.classList.add('visible'));
+}
+
+/* Supabase project settings */
+const SUPABASE_URL = "https://ipcpqezfbbfrfofzcozg.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1wq4zgLvoUZ5leVKOuzeDA_wnUJWHBQ";
+
+document.getElementById('enquiryForm').addEventListener('submit', async function(event){
+ event.preventDefault();
+
+ const status = document.getElementById('formStatus');
+ const button = document.getElementById('submitBtn');
+
+ const name = document.getElementById('name').value.trim();
+ const phone = document.getElementById('phone').value.trim();
+ const email = document.getElementById('email').value.trim();
+ const service = document.getElementById('service').value.trim();
+ const message = document.getElementById('message').value.trim();
+
+ button.disabled = true;
+ button.textContent = "SENDING...";
+ status.textContent = "";
+
+ const fullMessage = "Service required: " + service + "\nProject details: " + message;
+
+ try {
+  const response = await fetch(SUPABASE_URL + "/rest/v1/enquiries", {
+   method: "POST",
+   headers: {
+    "Content-Type": "application/json",
+    "apikey": SUPABASE_PUBLISHABLE_KEY,
+    "Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY,
+    "Prefer": "return=minimal"
+   },
+   body: JSON.stringify({
+    customer_name: name,
+    phone: phone,
+    email: email || null,
+    message: fullMessage
+   })
+  });
+
+  if(!response.ok){
+   const errorText = await response.text();
+   throw new Error(errorText || "Enquiry could not be saved.");
+  }
+
+  status.style.color = "green";
+  status.textContent = "Thank you! Your enquiry has been submitted successfully.";
+  document.getElementById('enquiryForm').reset();
+
+ } catch(error) {
+  console.error("Enquiry submission error:", error);
+  status.style.color = "#d92332";
+  status.textContent = "Enquiry submit nahi hui. Please try again.";
+ } finally {
+  button.disabled = false;
+  button.textContent = "SEND ENQUIRY ↗";
+ }
+});
+</script>
+</body>
+</html>
